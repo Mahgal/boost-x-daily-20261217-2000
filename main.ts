@@ -55,6 +55,9 @@ function audit(raw: string): string[] {
     }
     if (seen.has(match[2])) problems.push(`duplicate post id: ${match[2]}`);
     seen.add(match[2]);
+    if (/^0+$/.test(match[2])) {
+      problems.push(`post id is all zeros: ${entry}`);
+    }
   }
   return problems;
 }
